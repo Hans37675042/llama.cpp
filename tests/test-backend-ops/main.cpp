@@ -256,11 +256,7 @@ static test_cases_t make_test_cases_perf() {
 
     // qwen4exp routed experts at batch 1: 512 experts, 10 used, gate/up [2560 -> 640] and down [640 -> 2560]
     if (getenv("QWEN4EXP_EXPERT_PERF")) {
-        for (ggml_type type_a : {GGML_TYPE_IQ2_XS, GGML_TYPE_IQ3_XXS, GGML_TYPE_IQ3_S, GGML_TYPE_IQ4_NL, GGML_TYPE_IQ4_XS, GGML_TYPE_IQ2_XXS, GGML_TYPE_IQ1_S,
-                                 GGML_TYPE_Q2_K, GGML_TYPE_Q3_K, GGML_TYPE_Q4_K, GGML_TYPE_Q4_0, GGML_TYPE_Q5_0, GGML_TYPE_Q8_0}) {
-            test_cases.emplace_back(new test_mul_mat_id(type_a, GGML_TYPE_F32, 512, 10, false, 640, 1, 2560));
-            test_cases.emplace_back(new test_mul_mat_id(type_a, GGML_TYPE_F32, 512, 10, false, 2560, 1, 640));
-        }
+        add_qwen4exp_expert_perf_cases(test_cases);
         return test_cases;
     }
 
